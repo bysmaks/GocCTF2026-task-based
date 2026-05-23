@@ -1,0 +1,11 @@
+[Unit]
+Description=Ghostwatch eBPF loader
+After=network.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/load-ghostwatch
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

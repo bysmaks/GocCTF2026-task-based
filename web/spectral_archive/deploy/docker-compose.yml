@@ -1,0 +1,14 @@
+services:
+  registry:
+    build:
+      context: ./app
+    environment:
+      FLAG: goctf{.{32}}
+      COOKIE_SECRET: SDh2erfh26r9h2edgc72geovokj07fh2
+      KEEPER_PASSWORD: g89h4rnfo70o9u2wdvo2o37rgp045t0G
+    ports:
+      - "8082:3000"
+    mem_limit: 768m
+    cpus: 1.0
+    pids_limit: 256
+    restart: unless-stopped

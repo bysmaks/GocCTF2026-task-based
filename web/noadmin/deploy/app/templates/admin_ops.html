@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% set title = "War Board" %}
+{% block content %}
+<section class="cards three">
+  <article class="card">
+    <h2>Strongholds</h2>
+    <div class="metric">{{ branches|length }}</div>
+  </article>
+  <article class="card">
+    <h2>Fault Queue</h2>
+    <div class="metric">{{ incidents|length }}</div>
+  </article>
+  <article class="card">
+    <h2>Tracked Cargo</h2>
+    <div class="metric">{{ shipments|length }}</div>
+  </article>
+</section>
+
+<section class="panel">
+  <h1>War Board</h1>
+  <ul class="list">
+    <li>Old machinery is still tolerated while the outer facade keeps smiling.</li>
+    <li>Manual review queue: 3</li>
+    <li>Pending ledger drops: 1</li>
+    <li>Outer lobby write policy: denied</li>
+  </ul>
+</section>
+{% endblock %}

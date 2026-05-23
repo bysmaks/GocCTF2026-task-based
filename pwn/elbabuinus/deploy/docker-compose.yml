@@ -1,0 +1,16 @@
+services:
+  elbabuinus:
+    build:
+      context: .
+      args:
+        MCST_TOOLCHAIN_URL: ${MCST_TOOLCHAIN_URL:-https://dev.mcst.ru/downloads/2026-03-13/cross-sp-public-osl-1.29.16.e2k-v6.2c3.linux-6.1_64.tgz}
+        QEMU_E2K_URL: ${QEMU_E2K_URL:-https://dev.mcst.ru/downloads/2026-02-24/qemu-e2k}
+        MCST_ROOT: ${MCST_ROOT:-/opt/mcst/lcc-1.29.16.e2k-v6.2c3.linux-6.1}
+    privileged: true
+    ports:
+      - "6703:5000"
+    environment:
+      - JAIL_TIME=60
+    mem_limit: 256m
+    cpus: 0.5
+    restart: always

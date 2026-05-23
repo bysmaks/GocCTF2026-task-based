@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <AssemblyName>PMysteryLock.Managed</AssemblyName>
+    <RootNamespace>PMysteryLock</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="ViewModelStateReader.cs" />
+    <Compile Include="ChallengeState.cs" />
+    <Compile Include="CustomCipher.cs" />
+    <Compile Include="NativeExports.cs" />
+    <Compile Include="FnvHash.cs" />
+    <Compile Include="GeneratedChallengeData.cs" />
+    <Compile Include="HookInstaller.cs" />
+    <Compile Include="HookTargetCatalog.cs" />
+    <Compile Include="MinHookNative.cs" />
+    <Compile Include="NativeMethods.cs" />
+    <Compile Include="PatternScanner.cs" />
+    <Compile Include="PayloadNative.cs" />
+    <Compile Include="PeImage.cs" />
+  </ItemGroup>
+
+</Project>

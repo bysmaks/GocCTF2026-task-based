@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Mirrorhouse Registry{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="site-header">
+            <div class="brand">
+                <a href="{{ url_for('index') }}">Mirrorhouse Registry</a>
+                <span class="brand-tag">Public intake for damaged glass scans</span>
+            </div>
+            <nav class="nav-links">
+                {% if operator %}
+                <a href="{{ url_for('vault') }}">Vault</a>
+                <a href="{{ url_for('submit') }}">Submit</a>
+                <a href="{{ url_for('escalate') }}">Escalate</a>
+                {% if operator['handle'] == 'keeper' %}
+                <a href="{{ url_for('keeper_console') }}" class="nav-admin">Keeper Console</a>
+                {% endif %}
+                <a href="{{ url_for('leave') }}">Logout ({{ operator['handle'] }})</a>
+                {% else %}
+                <a href="{{ url_for('open_session') }}">Login</a>
+                <a href="{{ url_for('join') }}">Register</a>
+                <a href="{{ url_for('escalate') }}">Escalate</a>
+                {% endif %}
+            </nav>
+        </header>
+
+        <main class="main-content">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            <div class="alerts">
+                {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            {% endwith %}
+
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+</body>
+</html>

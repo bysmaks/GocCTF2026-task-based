@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% set title = branch.code %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>{{ branch.name }}</h1>
+    <p class="muted">{{ branch.code }} | {{ branch.city }} | {{ branch.timezone }}</p>
+  </div>
+</section>
+
+<section class="cards three">
+  <article class="card">
+    <h2>Status</h2>
+    <div class="metric small-metric">{{ branch.status }}</div>
+  </article>
+  <article class="card">
+    <h2>Ride</h2>
+    <div class="metric small-metric">{{ branch.mode }}</div>
+  </article>
+  <article class="card">
+    <h2>Last Bell</h2>
+    <div class="metric small-metric">{{ branch.last_sync }}</div>
+  </article>
+</section>
+
+<section class="two-col">
+  <article class="panel">
+    <h2>Visible Parcels</h2>
+    <ul class="list">
+      {% for shipment in shipments %}
+      <li><a href="/shipments/{{ shipment.id }}">{{ shipment.id }}</a> - {{ shipment.status }} - {{ shipment.route }}</li>
+      {% else %}
+      <li>No parcel stories are pinned here right now.</li>
+      {% endfor %}
+    </ul>
+  </article>
+  <article class="panel">
+    <h2>Oops Board</h2>
+    <ul class="list">
+      {% for incident in incidents %}
+      <li>{{ incident.id }} - {{ incident.summary }} - <span class="pill">{{ incident.state }}</span></li>
+      {% else %}
+      <li>No oopsies to report.</li>
+      {% endfor %}
+    </ul>
+  </article>
+</section>
+{% endblock %}

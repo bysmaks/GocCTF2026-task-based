@@ -1,0 +1,84 @@
+#!/bin/bash
+set -euo pipefail
+
+export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+usage() {
+  echo "usage: servicectl ledgerd start|stop|restart|status" >&2
+  exit 2
+}
+
+[ "${1:-}" = "ledgerd" ] || usage
+action="${2:-}"
+
+pidfile=/run/ledgerd/ledgerd.pid
+logfile=/run/ledgerd/ledgerd.log
+
+is_running() {
+  [ -f "$pidfile" ] || return 1
+  pid="$(cat "$pidfile" 2>/dev/null || true)"
+  [ -n "$pid" ] || return 1
+  kill -0 "$pid" 2>/dev/null
+}
+
+start_ledgerd() {
+  if is_running; then
+    echo "ledgerd already running pid=$(cat "$pidfile")"
+    return 0
+  fi
+  mkdir -p /run/ledgerd /var/lib/ledgerd
+  chown ledgerd:ledgerd /run/ledgerd /var/lib/ledgerd
+  chmod 0750 /run/ledgerd /var/lib/ledgerd
+  : > "$logfile"
+  chown ledgerd:ledgerd "$logfile"
+  chmod 0640 "$logfile"
+  gosu ledgerd:ledgerd /usr/local/bin/ledgerd >>"$logfile" 2>&1 &
+  sleep 0.4
+  if is_running; then
+    echo "ledgerd started pid=$(cat "$pidfile")"
+    return 0
+  fi
+  echo "ledgerd failed to start; log follows:" >&2
+  cat "$logfile" >&2 || true
+  return 1
+}
+
+stop_ledgerd() {
+  if ! is_running; then
+    rm -f "$pidfile"
+    echo "ledgerd not running"
+    return 0
+  fi
+  pid="$(cat "$pidfile")"
+  kill "$pid" 2>/dev/null || true
+  for _ in $(seq 1 20); do
+    if ! kill -0 "$pid" 2>/dev/null; then
+      rm -f "$pidfile"
+      echo "ledgerd stopped"
+      return 0
+    fi
+    sleep 0.1
+  done
+  kill -9 "$pid" 2>/dev/null || true
+  rm -f "$pidfile"
+  echo "ledgerd killed"
+}
+
+status_ledgerd() {
+  if is_running; then
+    echo "ledgerd active pid=$(cat "$pidfile")"
+    /usr/local/bin/ledgerctl status || true
+  else
+    echo "ledgerd inactive"
+    [ -f "$logfile" ] && tail -n 20 "$logfile" || true
+    return 3
+  fi
+}
+
+case "$action" in
+  start) start_ledgerd ;;
+  stop) stop_ledgerd ;;
+  restart) stop_ledgerd >/dev/null || true; start_ledgerd ;;
+  status) status_ledgerd ;;
+  *) usage ;;
+esac

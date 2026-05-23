@@ -1,0 +1,13 @@
+services:
+  backgammon:
+    build: .
+    ports:
+      - "31337:31337"
+    environment:
+      - FLAG=goctf{pr3d1ct4bl3_d1c3_r0ll5_4r3_n0t_s0_r4nd0m}
+    restart: always
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 256m

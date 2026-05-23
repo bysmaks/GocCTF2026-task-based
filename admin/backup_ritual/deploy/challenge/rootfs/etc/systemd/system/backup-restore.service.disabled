@@ -1,0 +1,11 @@
+# Historical unit from the VM version. It is not active inside this container,
+# but the migration note was not completely useless. Miracles happen.
+[Unit]
+Description=Restore ledgerd production config from encrypted restic backup
+Documentation=file:/usr/share/doc/backup-restore/RUNBOOK.txt
+
+[Service]
+Type=oneshot
+LoadCredential=restic.pass:/run/ctf-credentials/restic.pass
+Environment=RESTIC_PASSWORD_FILE=%d/restic.pass
+ExecStart=/usr/local/sbin/backupctl restore

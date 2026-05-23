@@ -1,0 +1,33 @@
+services:
+  challenge:
+    build:
+      context: ./challenge
+    container_name: backup-ritual-challenge
+    ports:
+      - "2222:22"
+    environment:
+      INSTANCE_ID: "local-dev"
+      FLAGD_URL: "http://flagd:8080/flag"
+    depends_on:
+      - flagd
+    networks:
+      - internal
+    restart: unless-stopped
+    mem_limit: 256m
+    cpus: 0.5
+
+  flagd:
+    build:
+      context: ./flagd
+    container_name: backup-ritual-flagd
+    environment:
+      FLAG: "goctf{7h1NK_4b0u7_y0uR_b4CKUp_s3rV1c35}"
+    networks:
+      - internal
+    restart: unless-stopped
+    mem_limit: 256m
+    cpus: 0.5
+
+networks:
+  internal:
+    driver: bridge

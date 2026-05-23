@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ПромоГен</title>
+    <link rel="stylesheet" href="/promogen/static/promogen.css">
+  </head>
+  <body>
+    <div class="wrap">
+      <nav class="nav">
+        <a href="/brandhub/">BrandHub</a>
+        <a href="/promogen/">ПромоГен</a>
+      </nav>
+      <section class="hero">
+        <div class="hero-main">
+          <span class="eyebrow">Конструктор кампаний</span>
+          <h1>ПромоГен</h1>
+          <p>Собирайте витринные баннеры для партнёрских площадок. Можно подставить публичные материалы из BrandHub или свои внешние SVG-ассеты.</p>
+          <div class="hero-actions">
+            <a class="button button-dark" href="#builder">Собрать баннер</a>
+            <a class="button button-light" href="/brandhub/">Открыть BrandHub</a>
+          </div>
+        </div>
+        <div class="hero-side card">
+          <h3>Как работать с сервисом</h3>
+          <div class="checklist">
+            <div>1. Выберите кампанию справа или укажите свой SVG URL.</div>
+            <div>2. Проверьте удалённый ресурс через preview.</div>
+            <div>3. Соберите итоговый баннер и откройте SVG-результат.</div>
+          </div>
+        </div>
+      </section>
+      <div class="layout">
+        <section class="card" id="builder">
+          <h2>Сборка баннера</h2>
+          <p class="sub">Заголовок и цена накладываются поверх фонового SVG. Логотип подключается отдельно и отображается в правом верхнем углу.</p>
+          <form id="render-form">
+            <div class="pair">
+              <input name="title" value="Velvet Zero" placeholder="Заголовок">
+              <input name="price" value="149 ₽" placeholder="Цена">
+            </div>
+            <input name="background_url" placeholder="URL фона">
+            <input name="logo_url" placeholder="URL логотипа (необязательно)">
+            <button type="submit">Собрать баннер</button>
+          </form>
+          <div id="result" class="result-card is-empty">
+            <strong>Результат рендера</strong>
+            <p class="sub">Готовый SVG появится здесь после сборки.</p>
+          </div>
+          <div class="panel-note">
+            <strong>Политика загрузки.</strong>
+            <span> На первом шаге принимаются только внешние HTTP(S)-адреса. Локальные хосты, приватные диапазоны и внутренние сервисные префиксы режутся до отправки задачи в рендерер.</span>
+          </div>
+          <div class="helper">
+            <h3>Быстрый preview ресурса</h3>
+            <p class="sub">Проверка подойдёт, если нужно быстро понять, доступен ли удалённый SVG и похож ли ответ на валидный графический ресурс.</p>
+            <form id="preview-form">
+              <input name="url" placeholder="URL для preview">
+              <button type="submit">Проверить ресурс</button>
+            </form>
+            <div id="preview-result" class="result-card is-empty">
+              <strong>Результат preview</strong>
+              <p class="sub">MIME-тип, размер и базовая SVG-проверка появятся здесь.</p>
+            </div>
+          </div>
+        </section>
+        <section class="card">
+          <div class="section-head">
+            <div>
+              <h2>Публичные кампании</h2>
+              <p class="sub">Выберите готовую пару hero/logo и возьмите ссылки на SVG.</p>
+            </div>
+            <a class="button button-light" href="/brandhub/">Полный каталог</a>
+          </div>
+          <div id="campaigns" class="state">Загрузка...</div>
+        </section>
+      </div>
+    </div>
+    <script src="/promogen/static/promogen.js"></script>
+  </body>
+</html>

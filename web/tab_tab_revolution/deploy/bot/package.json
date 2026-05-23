@@ -1,0 +1,9 @@
+{
+  "name": "tab-tab-revolution-bot",
+  "version": "1.0.0",
+  "private": true,
+  "main": "bot.js",
+  "dependencies": {
+    "playwright": "1.55.0"
+  }
+}

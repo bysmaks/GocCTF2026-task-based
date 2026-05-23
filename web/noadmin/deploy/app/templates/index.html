@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% set title = "Dashboard" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="eyebrow">Sparkles, parcels, and squeaky wheels</p>
+    <h1>Welcome To The Parcel Pals Clubhouse</h1>
+    <p>
+      Check today's parcel board, browse route stops, and follow the little delivery adventures
+      rolling through town.
+    </p>
+  </div>
+  <div class="hero-actions">
+    <a class="button" href="/search">Find A Parcel</a>
+    <a class="button ghost" href="/announcements">See The Notes</a>
+  </div>
+</section>
+
+<section class="cards three">
+  <article class="card">
+    <h2>Parcels</h2>
+    <div class="metric">{{ shipments|length }}</div>
+    <p class="muted">Cheerful deliveries currently pinned to the board.</p>
+  </article>
+  <article class="card">
+    <h2>Stops</h2>
+    <div class="metric">{{ branches|length }}</div>
+    <p class="muted">Friendly depots keeping the wagons rolling.</p>
+  </article>
+  <article class="card">
+    <h2>Oopsies</h2>
+    <div class="metric">{{ incidents|length }}</div>
+    <p class="muted">Little hiccups the crew is watching today.</p>
+  </article>
+</section>
+
+<section class="two-col">
+  <article class="panel">
+    <h2>Latest Parcel Adventures</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Customer</th>
+          <th>Route</th>
+          <th>Status</th>
+          <th>ETA</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for shipment in shipments %}
+        <tr>
+          <td><a href="/shipments/{{ shipment.id }}">{{ shipment.id }}</a></td>
+          <td>{{ shipment.customer }}</td>
+          <td>{{ shipment.route }}</td>
+          <td><span class="pill">{{ shipment.status }}</span></td>
+          <td>{{ shipment.eta }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </article>
+
+  <article class="panel">
+    <h2>Clubhouse Notes</h2>
+    <ul class="list">
+      {% for item in announcements %}
+      <li>
+        <strong>{{ item.title }}</strong><br>
+        <span class="muted">{{ item.body }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    <p><a href="/announcements">Read every note</a></p>
+  </article>
+</section>
+
+<section class="two-col">
+  <article class="panel">
+    <h2>Stop Spotlight</h2>
+    <ul class="list">
+      {% for branch in branches %}
+      <li>
+        <strong><a href="/branches/{{ branch.code }}">{{ branch.name }}</a></strong>
+        <span class="pill">{{ branch.status }}</span><br>
+        <span class="muted">{{ branch.code }} | {{ branch.city }} | badge={{ branch.scanner_profile }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+  </article>
+
+  <article class="panel">
+    <h2>Busy Corners</h2>
+    <p>
+      Some routes are smooth, some are wobbly, and some need a little extra tape and patience.
+    </p>
+    <ul class="list">
+      <li>Morning wagons are usually the fastest.</li>
+      <li>Big plush crates tend to slow the bubble yard.</li>
+      <li>Sticker colors help the crew sort parcels quickly.</li>
+    </ul>
+  </article>
+</section>
+{% endblock %}

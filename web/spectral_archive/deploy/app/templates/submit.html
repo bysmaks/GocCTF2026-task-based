@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Submit - Mirrorhouse Registry{% endblock %}
+
+{% block content %}
+<section class="form-panel">
+    <h1>Submit fragment</h1>
+    <p>Upload an image fragment. A public artifact URL will be issued immediately.</p>
+    <form method="POST" enctype="multipart/form-data">
+        <label for="scan">Fragment file</label>
+        <input id="scan" name="scan" type="file" accept="image/*" required>
+        <p class="hint">Accepted families: image/png, image/jpeg, image/gif, image/webp.</p>
+
+        <button class="btn btn-primary" type="submit">Submit fragment</button>
+    </form>
+</section>
+{% endblock %}

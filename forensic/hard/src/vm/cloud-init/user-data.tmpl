@@ -1,0 +1,21 @@
+#cloud-config
+users:
+  - name: ctf
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    shell: /bin/bash
+    lock_passwd: true
+    ssh_authorized_keys:
+      - __SSH_PUBKEY__
+
+package_update: false
+package_upgrade: false
+
+write_files:
+  - path: /etc/motd
+    permissions: "0644"
+    content: |
+      Ghostwatch challenge node
+
+runcmd:
+  - mkdir -p /home/ctf/.ssh
+  - chown -R ctf:ctf /home/ctf/.ssh

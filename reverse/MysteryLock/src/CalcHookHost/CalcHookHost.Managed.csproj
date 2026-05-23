@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <AssemblyName>HMysteryLock.Managed</AssemblyName>
+    <RootNamespace>HMysteryLock</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="FnvHash.cs" />
+    <Compile Include="LockHost.cs" />
+    <Compile Include="NativeMethods.cs" />
+    <Compile Include="PeExportResolver.cs" />
+    <Compile Include="RemoteInjector.cs" />
+  </ItemGroup>
+
+</Project>

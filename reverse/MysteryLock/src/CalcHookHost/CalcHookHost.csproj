@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <AssemblyName>HMysteryLock</AssemblyName>
+    <RootNamespace>HMysteryLock</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <PublishAot>true</PublishAot>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <StripSymbols>true</StripSymbols>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <NoWarn>$(NoWarn);IL2104;IL3053;IL3000</NoWarn>
+    <PreparedAssemblyDir Condition="'$(PreparedAssemblyDir)' == ''">$(MSBuildThisFileDirectory)..\dist\artifacts\il\prepared\$(Configuration)</PreparedAssemblyDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="HMysteryLock.Managed">
+      <HintPath>$(PreparedAssemblyDir)\HMysteryLock.Managed.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <TrimmerRootAssembly Include="HMysteryLock.Managed" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <LinkerArg Include="/PDBALTPATH:HMysteryLock.pdb" />
+  </ItemGroup>
+
+</Project>

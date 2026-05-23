@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% set title = "Announcements" %}
+{% block content %}
+<section class="panel">
+  <h1>Clubhouse Notes</h1>
+  <ul class="list">
+    {% for item in announcements %}
+    <li>
+      <strong>{{ item.title }}</strong><br>
+      <span class="muted">{{ item.body }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

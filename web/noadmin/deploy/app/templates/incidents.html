@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% set title = "Incidents" %}
+{% block content %}
+<section class="panel">
+  <h1>Oops Board</h1>
+  <p class="muted">A tiny list of wobbles, delays, and parcel mix-ups across the route map.</p>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Severity</th>
+        <th>Stop</th>
+        <th>Summary</th>
+        <th>State</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for incident in incidents %}
+      <tr>
+        <td>{{ incident.id }}</td>
+        <td>{{ incident.severity }}</td>
+        <td><a href="/branches/{{ incident.branch }}">{{ incident.branch }}</a></td>
+        <td>{{ incident.summary }}</td>
+        <td><span class="pill">{{ incident.state }}</span></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

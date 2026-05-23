@@ -1,0 +1,6 @@
+Welcome to the report host.
+
+- Your account is meant for uploading markdown reports.
+- Drop new files into /opt/reports/incoming.
+- Ops says the on-call admin periodically connects from a separate workstation over SSH and reviews the reports in Vim.
+- If anything writes a result for you, check /tmp/review-flag.

@@ -1,0 +1,183 @@
+#!/usr/bin/env python3
+import os
+import re
+import shlex
+import subprocess
+import sys
+from datetime import datetime
+from pathlib import Path
+
+CONF = Path("/etc/backupctl/restore.conf")
+LOG = Path("/var/log/backupctl/backupctl.log")
+ALLOWED_REPO = "/srv/backups/ledgerd"
+ALLOWED_PASSWORD_PREFIXES = ("/run/ctf-credentials/", "/run/credentials/")
+ALLOWED_INCLUDE_PREFIX = "/etc/ledgerd/"
+ALLOWED_TARGETS = {"/"}
+
+class ConfigError(Exception):
+    pass
+
+def log(msg: str) -> None:
+    LOG.parent.mkdir(parents=True, exist_ok=True)
+    with LOG.open("a", encoding="utf-8") as f:
+        f.write(f"{datetime.utcnow().isoformat()}Z backupctl[{os.geteuid()}]: {msg}\n")
+
+
+def read_config() -> dict[str, str]:
+    if not CONF.exists():
+        raise ConfigError(f"missing config: {CONF}")
+    cfg: dict[str, str] = {}
+    for lineno, raw in enumerate(CONF.read_text(encoding="utf-8").splitlines(), 1):
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        if "=" not in line:
+            raise ConfigError(f"bad line {lineno}: expected KEY=VALUE")
+        key, value = line.split("=", 1)
+        key = key.strip()
+        value = value.strip().strip('"').strip("'")
+        if not re.fullmatch(r"[A-Z_][A-Z0-9_]*", key):
+            raise ConfigError(f"bad key at line {lineno}: {key!r}")
+        cfg[key] = value
+    return cfg
+
+
+def require(cfg: dict[str, str], key: str) -> str:
+    value = cfg.get(key, "")
+    if not value:
+        raise ConfigError(f"missing required key: {key}")
+    return value
+
+
+def reject_path_tricks(name: str, value: str) -> None:
+    if "\x00" in value or ".." in Path(value).parts:
+        raise ConfigError(f"{name} contains forbidden path traversal")
+    if any(ch in value for ch in [";", "`", "$", "|", "&", "<", ">"]):
+        raise ConfigError(f"{name} contains shell metacharacters; nice try, tiny chaos goblin")
+
+
+def validated_config() -> dict[str, str]:
+    cfg = read_config()
+    repo = require(cfg, "RESTIC_REPOSITORY")
+    passfile = require(cfg, "RESTIC_PASSWORD_FILE")
+    include = require(cfg, "RESTORE_INCLUDE")
+    target = require(cfg, "RESTORE_TARGET")
+
+    for name, value in [("RESTIC_REPOSITORY", repo), ("RESTIC_PASSWORD_FILE", passfile), ("RESTORE_INCLUDE", include), ("RESTORE_TARGET", target)]:
+        reject_path_tricks(name, value)
+
+    if repo != ALLOWED_REPO:
+        raise ConfigError(f"RESTIC_REPOSITORY must be {ALLOWED_REPO}")
+    if not passfile.startswith(ALLOWED_PASSWORD_PREFIXES):
+        raise ConfigError("RESTIC_PASSWORD_FILE must live under an approved runtime credential directory")
+    if not Path(passfile).exists():
+        raise ConfigError(f"RESTIC_PASSWORD_FILE does not exist: {passfile}")
+    if not include.startswith(ALLOWED_INCLUDE_PREFIX):
+        raise ConfigError(f"RESTORE_INCLUDE must be under {ALLOWED_INCLUDE_PREFIX}")
+    if not include.endswith(".toml"):
+        raise ConfigError("ledgerd production config is TOML, not whatever archaeology format this was")
+    if target not in ALLOWED_TARGETS:
+        raise ConfigError("RESTORE_TARGET must be / for production restore")
+
+    return {
+        "repo": repo,
+        "passfile": passfile,
+        "include": include,
+        "target": target,
+    }
+
+
+def run_restic(args: list[str], cfg: dict[str, str], check: bool = True) -> subprocess.CompletedProcess[str]:
+    env = {
+        "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "RESTIC_REPOSITORY": cfg["repo"],
+        "RESTIC_PASSWORD_FILE": cfg["passfile"],
+    }
+    cmd = ["/usr/bin/restic", *args]
+    log("exec " + " ".join(shlex.quote(x) for x in cmd))
+    return subprocess.run(cmd, env=env, text=True, capture_output=True, check=check)
+
+
+def inspect() -> int:
+    # inspect uses the real runtime credential path so users can discover backup contents
+    # without being able to read the credential itself.
+    cfg = {
+        "repo": ALLOWED_REPO,
+        "passfile": "/run/ctf-credentials/restic.pass",
+        "include": "/etc/ledgerd/config.toml",
+        "target": "/",
+    }
+    if not Path(cfg["passfile"]).exists():
+        print("[-] runtime credential is missing")
+        return 1
+
+    print("[+] repository:", ALLOWED_REPO)
+    print("[+] latest snapshots:")
+    snap = run_restic(["snapshots", "--compact"], cfg, check=False)
+    print(snap.stdout.strip() or snap.stderr.strip())
+
+    print("\n[+] files in latest snapshot that look relevant:")
+    ls = run_restic(["ls", "latest"], cfg, check=False)
+    lines = []
+    for line in ls.stdout.splitlines():
+        if "ledgerd" in line or "config" in line:
+            lines.append(line)
+    print("\n".join(lines) if lines else "no obvious config-looking paths found")
+    return 0
+
+
+def restore() -> int:
+    try:
+        cfg = validated_config()
+    except ConfigError as e:
+        log(f"config rejected: {e}")
+        print(f"[-] backupctl refused config: {e}")
+        print(f"    config: {CONF}")
+        print(f"    log:    {LOG}")
+        return 2
+
+    try:
+        result = run_restic(["restore", "latest", "--target", cfg["target"], "--include", cfg["include"]], cfg)
+    except subprocess.CalledProcessError as e:
+        log(f"restic failed rc={e.returncode}: stdout={e.stdout!r} stderr={e.stderr!r}")
+        print("[-] restic restore failed")
+        print(e.stdout.strip())
+        print(e.stderr.strip())
+        return e.returncode or 1
+
+    cfg_path = Path("/etc/ledgerd/config.toml")
+    if not cfg_path.exists():
+        log("restore completed but /etc/ledgerd/config.toml is still absent")
+        print("[-] restore completed, but ledgerd config is still absent")
+        return 1
+
+    os.chown(cfg_path, 0, grpnam_to_gid("ledgerd"))
+    os.chmod(cfg_path, 0o640)
+    log("restore completed successfully")
+    print(result.stdout.strip())
+    print("[+] restored /etc/ledgerd/config.toml")
+    return 0
+
+
+def grpnam_to_gid(name: str) -> int:
+    import grp
+    return grp.getgrnam(name).gr_gid
+
+
+def usage() -> int:
+    print("usage: backupctl inspect|restore")
+    return 2
+
+
+def main() -> int:
+    if len(sys.argv) != 2:
+        return usage()
+    cmd = sys.argv[1]
+    if cmd == "inspect":
+        return inspect()
+    if cmd == "restore":
+        return restore()
+    return usage()
+
+if __name__ == "__main__":
+    raise SystemExit(main())

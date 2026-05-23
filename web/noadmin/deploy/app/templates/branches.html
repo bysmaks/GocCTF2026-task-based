@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% set title = "Branches" %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>Sunny Route Stops</h1>
+    <p class="muted">Meet the colorful depots keeping parcels in motion.</p>
+  </div>
+</section>
+
+<section class="cards three">
+  {% for branch in branches %}
+  <article class="card">
+    <h2><a href="/branches/{{ branch.code }}">{{ branch.name }}</a></h2>
+    <p>{{ branch.code }} | {{ branch.city }}</p>
+    <p><span class="pill">{{ branch.status }}</span> {{ branch.mode }}</p>
+    <p class="muted">badge={{ branch.scanner_profile }}</p>
+  </article>
+  {% endfor %}
+</section>
+{% endblock %}

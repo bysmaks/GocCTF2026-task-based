@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Login - Mirrorhouse Registry{% endblock %}
+
+{% block content %}
+<section class="form-panel">
+    <h1>Open session</h1>
+    <p>Sign in to your registry vault.</p>
+    <form method="POST">
+        <label for="handle">Handle</label>
+        <input id="handle" name="handle" type="text" autocomplete="username" required>
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+
+        <button class="btn btn-primary" type="submit">Open session</button>
+    </form>
+    <p class="form-footer">Need an account? <a href="{{ url_for('join') }}">Register here</a>.</p>
+</section>
+{% endblock %}

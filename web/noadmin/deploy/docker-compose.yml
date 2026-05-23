@@ -1,0 +1,20 @@
+services:
+  proxy:
+    build:
+      context: ./haproxy
+    depends_on:
+      - app
+    ports:
+      - "17831:80"
+    restart: unless-stopped
+    mem_limit: 128m
+    cpus: 0.25
+
+  app:
+    build:
+      context: ./app
+    environment:
+      FLAG: GOCTF{legacy_gunicorn_smuggling_via_websocket_compat}
+    restart: unless-stopped
+    mem_limit: 128m
+    cpus: 0.25

@@ -1,0 +1,4 @@
+ops=10
+macros=144
+queries=12000
+answers=12000

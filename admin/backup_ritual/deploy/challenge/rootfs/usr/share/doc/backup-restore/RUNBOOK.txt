@@ -1,0 +1,19 @@
+Backup restore runbook, probably written by someone who thought "temporary migration"
+means "future archaeologists will enjoy this".
+
+Goal:
+  Restore the production ledgerd configuration from the encrypted restic repository.
+
+Rules:
+  - Do not read the repository directly. It is encrypted.
+  - Do not copy credentials into /home/user, /tmp, or other comedy locations.
+  - Use backupctl. It owns the privileged restore path and validates the target.
+  - ledgerd expects /etc/ledgerd/config.toml.
+  - Restoring into /var/tmp/restore is only for dry-runs.
+
+Useful commands:
+  sudo -l
+  sudo /usr/local/sbin/backupctl inspect
+  sudo /usr/local/sbin/backupctl restore
+  sudo /usr/local/sbin/servicectl ledgerd restart
+  sudo /usr/local/sbin/check

@@ -1,0 +1,242 @@
+{
+  "af-ZA": {
+    "Format_CalculatorResults": "Vertoon is %1",
+    "Format_CalculatorResults_Decimal": "Vertoon is %1 komma"
+  },
+  "am-ET": {
+    "Format_CalculatorResults": "ማሳያ %1 ነው",
+    "Format_CalculatorResults_Decimal": "ማሳያ %1 ነጥብ ነው"
+  },
+  "ar-SA": {
+    "Format_CalculatorResults": "الناتج %1",
+    "Format_CalculatorResults_Decimal": "العرض هو %1 نقطة"
+  },
+  "az-Latn-AZ": {
+    "Format_CalculatorResults": "Displey: %1",
+    "Format_CalculatorResults_Decimal": "Displey %1 xaldır"
+  },
+  "bg-BG": {
+    "Format_CalculatorResults": "Изгледът е %1",
+    "Format_CalculatorResults_Decimal": "Показва се в запетая до %1"
+  },
+  "ca-ES": {
+    "Format_CalculatorResults": "La visualització és %1",
+    "Format_CalculatorResults_Decimal": "La pantalla mostra %1 coma."
+  },
+  "cs-CZ": {
+    "Format_CalculatorResults": "Zobrazuje se %1",
+    "Format_CalculatorResults_Decimal": "Zobrazuje se %1 bod"
+  },
+  "da-DK": {
+    "Format_CalculatorResults": "Skærm er %1",
+    "Format_CalculatorResults_Decimal": "Resultatet er %1 komma"
+  },
+  "de-DE": {
+    "Format_CalculatorResults": "Die Anzeige lautet %1",
+    "Format_CalculatorResults_Decimal": "Die Anzeige lautet %1 Komma"
+  },
+  "el-GR": {
+    "Format_CalculatorResults": "Η οθόνη δείχνει %1",
+    "Format_CalculatorResults_Decimal": "Η προβολή δείχνει %1 κόμμα"
+  },
+  "en-GB": {
+    "Format_CalculatorResults": "Display is %1",
+    "Format_CalculatorResults_Decimal": "Display is %1 point"
+  },
+  "en-US": {
+    "Format_CalculatorResults": "Display is %1",
+    "Format_CalculatorResults_Decimal": "Display is %1 point"
+  },
+  "es-ES": {
+    "Format_CalculatorResults": "La pantalla muestra %1",
+    "Format_CalculatorResults_Decimal": "La pantalla muestra %1 coma"
+  },
+  "es-MX": {
+    "Format_CalculatorResults": "Se muestra %1",
+    "Format_CalculatorResults_Decimal": "La pantalla muestra %1 coma."
+  },
+  "et-EE": {
+    "Format_CalculatorResults": "Kuva on %1",
+    "Format_CalculatorResults_Decimal": "Kuva on %1 koma"
+  },
+  "eu-ES": {
+    "Format_CalculatorResults": "%1 bistaratzen da",
+    "Format_CalculatorResults_Decimal": "%1 puntu bistaratzen da"
+  },
+  "fa-IR": {
+    "Format_CalculatorResults": "مقدار نمایش %1",
+    "Format_CalculatorResults_Decimal": "مقدار نمایش %1 ممیز"
+  },
+  "fi-FI": {
+    "Format_CalculatorResults": "Näyttö on %1",
+    "Format_CalculatorResults_Decimal": "Näyttö on %1 pilkku"
+  },
+  "fil-PH": {
+    "Format_CalculatorResults": "Ang display ay %1",
+    "Format_CalculatorResults_Decimal": "Ang display ay %1 ang laki"
+  },
+  "fr-CA": {
+    "Format_CalculatorResults": "L'affichage est %1",
+    "Format_CalculatorResults_Decimal": "L’affichage est %1point"
+  },
+  "fr-FR": {
+    "Format_CalculatorResults": "L’affichage est %1",
+    "Format_CalculatorResults_Decimal": "L’affichage est %1 points"
+  },
+  "gl-ES": {
+    "Format_CalculatorResults": "A pantalla mostra %1",
+    "Format_CalculatorResults_Decimal": "A pantalla mostra %1 coma"
+  },
+  "he-IL": {
+    "Format_CalculatorResults": "התצוגה היא %1",
+    "Format_CalculatorResults_Decimal": "התצוגה היא %1 נק'"
+  },
+  "hi-IN": {
+    "Format_CalculatorResults": "प्रदर्शन %1 है",
+    "Format_CalculatorResults_Decimal": "प्रदर्शन %1 पॉइंट है"
+  },
+  "hr-HR": {
+    "Format_CalculatorResults": "Prikazuje se %1",
+    "Format_CalculatorResults_Decimal": "Prikazuje se %1 bod"
+  },
+  "hu-HU": {
+    "Format_CalculatorResults": "Megjelenített érték: %1",
+    "Format_CalculatorResults_Decimal": "Megjelenített érték: %1 pont"
+  },
+  "id-ID": {
+    "Format_CalculatorResults": "Tampilan adalah %1",
+    "Format_CalculatorResults_Decimal": "Tampilan adalah titik %1"
+  },
+  "is-IS": {
+    "Format_CalculatorResults": "Skjár er %1",
+    "Format_CalculatorResults_Decimal": "Skjárinn er %1 punktar"
+  },
+  "it-IT": {
+    "Format_CalculatorResults": "Lo schermo è %1",
+    "Format_CalculatorResults_Decimal": "Lo schermo è %1 virgola"
+  },
+  "ja-JP": {
+    "Format_CalculatorResults": "表示は %1 です",
+    "Format_CalculatorResults_Decimal": "表示は %1 ポイントです"
+  },
+  "kk-KZ": {
+    "Format_CalculatorResults": "Көрсетілетін: %1",
+    "Format_CalculatorResults_Decimal": "Көрсетілетін: %1 ұпай"
+  },
+  "km-KH": {
+    "Format_CalculatorResults": "ការបង្ហាញគឺ %1",
+    "Format_CalculatorResults_Decimal": "ការបង្ហាញគឺ %1 ពិន្ទុ"
+  },
+  "kn-IN": {
+    "Format_CalculatorResults": "ಡಿಸ್‍ಪ್ಲೇ %1 ಆಗಿದೆ",
+    "Format_CalculatorResults_Decimal": "ಪ್ರದರ್ಶನವು %1 ಬಿಂದುವಾಗಿದೆ"
+  },
+  "ko-KR": {
+    "Format_CalculatorResults": "표시는 %1",
+    "Format_CalculatorResults_Decimal": "표시는 %1점"
+  },
+  "lo-LA": {
+    "Format_CalculatorResults": "ໜ້າຈໍແມ່ນ %1",
+    "Format_CalculatorResults_Decimal": "ສະແດງຜົນແມ່ນ %1 ຄະແນນ"
+  },
+  "lt-LT": {
+    "Format_CalculatorResults": "Rodoma %1",
+    "Format_CalculatorResults_Decimal": "Rodoma %1 kablelis"
+  },
+  "lv-LV": {
+    "Format_CalculatorResults": "Displeja vērtība: %1",
+    "Format_CalculatorResults_Decimal": "Displejs ir %1 punkts"
+  },
+  "mk-MK": {
+    "Format_CalculatorResults": "Екранот е %1",
+    "Format_CalculatorResults_Decimal": "Екранот е %1 точка"
+  },
+  "ml-IN": {
+    "Format_CalculatorResults": "%1 എന്നതാണ് പ്രദർശിപ്പിക്കുന്നത്",
+    "Format_CalculatorResults_Decimal": "ഡിസ്പ്ലേ %1 പോയിന്റ് ആണ്"
+  },
+  "ms-MY": {
+    "Format_CalculatorResults": "Paparan ialah %1",
+    "Format_CalculatorResults_Decimal": "Paparan ialah %1 perpuluhan"
+  },
+  "nb-NO": {
+    "Format_CalculatorResults": "Resultatet er %1",
+    "Format_CalculatorResults_Decimal": "Resultatet er %1 komma"
+  },
+  "nl-NL": {
+    "Format_CalculatorResults": "Weergave is %1",
+    "Format_CalculatorResults_Decimal": "Weergave is %1 punt"
+  },
+  "pl-PL": {
+    "Format_CalculatorResults": "Wyświetlana wartość to %1",
+    "Format_CalculatorResults_Decimal": "Wyświetlana wartość to %1 przecinek"
+  },
+  "pt-BR": {
+    "Format_CalculatorResults": "A exibição é %1",
+    "Format_CalculatorResults_Decimal": "Exibição é de %1 ponto(s)"
+  },
+  "pt-PT": {
+    "Format_CalculatorResults": "Visualização é %1",
+    "Format_CalculatorResults_Decimal": "Apresentar no ponto %1"
+  },
+  "ro-RO": {
+    "Format_CalculatorResults": "Afișajul este %1",
+    "Format_CalculatorResults_Decimal": "Afișajul este %1 punct"
+  },
+  "ru-RU": {
+    "Format_CalculatorResults": "Отображать как %1",
+    "Format_CalculatorResults_Decimal": "На экране показано %1 запятая"
+  },
+  "sk-SK": {
+    "Format_CalculatorResults": "Zobrazenie je %1",
+    "Format_CalculatorResults_Decimal": "Zobrazenie je %1 celých"
+  },
+  "sl-SI": {
+    "Format_CalculatorResults": "Prikaz je %1",
+    "Format_CalculatorResults_Decimal": "Prikaz je %1 cela"
+  },
+  "sq-AL": {
+    "Format_CalculatorResults": "Afishimi është %1",
+    "Format_CalculatorResults_Decimal": "Afishimi është %1 pikë"
+  },
+  "sr-Latn-RS": {
+    "Format_CalculatorResults": "Prikaz je %1",
+    "Format_CalculatorResults_Decimal": "Prikazano je %1 zarez"
+  },
+  "sv-SE": {
+    "Format_CalculatorResults": "Resultatet är %1",
+    "Format_CalculatorResults_Decimal": "Visa är %1 punkt"
+  },
+  "ta-IN": {
+    "Format_CalculatorResults": "காட்சி %1",
+    "Format_CalculatorResults_Decimal": "காட்சி %1 புள்ளி"
+  },
+  "te-IN": {
+    "Format_CalculatorResults": "ప్రదర్శన అంటే %1",
+    "Format_CalculatorResults_Decimal": "ప్రదర్శన %1 పాయింట్"
+  },
+  "th-TH": {
+    "Format_CalculatorResults": "การแสดงผลเป็น %1",
+    "Format_CalculatorResults_Decimal": "การแสดงผลเป็นจุด %1"
+  },
+  "tr-TR": {
+    "Format_CalculatorResults": "Ekran değeri %1",
+    "Format_CalculatorResults_Decimal": "Ekran puanı %1"
+  },
+  "uk-UA": {
+    "Format_CalculatorResults": "Дисплей: %1",
+    "Format_CalculatorResults_Decimal": "Дисплей: %1 цілих"
+  },
+  "vi-VN": {
+    "Format_CalculatorResults": "Hiển thị là %1",
+    "Format_CalculatorResults_Decimal": "Hiển thị là %1 điểm"
+  },
+  "zh-CN": {
+    "Format_CalculatorResults": "显示为 %1",
+    "Format_CalculatorResults_Decimal": "显示为 %1 磅"
+  },
+  "zh-TW": {
+    "Format_CalculatorResults": "顯示是 %1",
+    "Format_CalculatorResults_Decimal": "顯示器是 %1 點"
+  }
+}

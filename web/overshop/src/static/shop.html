@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>overshop · shop</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container row between">
+        <a class="brand" href="/">overshop</a>
+        <nav class="row gap-sm">
+          <a href="/shop">Products</a>
+          <a href="/cart">Cart & Payment</a>
+          <a href="/profile">Profile</a>
+          <a href="/auth">Login</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container layout">
+      <section>
+        <div class="row between section-head">
+          <h1>Products</h1>
+          <button class="btn btn-ghost" id="refresh-btn" type="button">Refresh</button>
+        </div>
+        <div class="notice" id="status">Session unknown</div>
+        <div class="products" id="items"></div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

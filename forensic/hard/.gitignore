@@ -1,0 +1,16 @@
+__pycache__
+WRITEUP.md
+artifacts/
+src/artifacts/
+src/build/
+src/vm/runtime/
+src/vm/images/
+src/docs
+src/vm/seed/
+*.qcow2
+*.img
+*.iso
+*.dmg
+*.cdr
+*.core
+*.log

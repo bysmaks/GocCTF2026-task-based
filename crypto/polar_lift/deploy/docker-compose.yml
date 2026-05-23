@@ -1,0 +1,10 @@
+services:
+  polar_lift_tcp:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    restart: unless-stopped
+    ports:
+      - "43401:31337"
+    mem_limit: 128m
+    cpus: 0.1

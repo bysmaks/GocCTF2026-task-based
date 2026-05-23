@@ -1,0 +1,8 @@
+Defaults:user env_reset, secure_path="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+user ALL=(root) NOPASSWD: /usr/local/sbin/backupctl inspect
+user ALL=(root) NOPASSWD: /usr/local/sbin/backupctl restore
+user ALL=(root) NOPASSWD: /usr/local/sbin/servicectl ledgerd start
+user ALL=(root) NOPASSWD: /usr/local/sbin/servicectl ledgerd stop
+user ALL=(root) NOPASSWD: /usr/local/sbin/servicectl ledgerd restart
+user ALL=(root) NOPASSWD: /usr/local/sbin/servicectl ledgerd status
+user ALL=(root) NOPASSWD: /usr/local/sbin/check

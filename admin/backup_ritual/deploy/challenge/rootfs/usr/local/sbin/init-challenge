@@ -1,0 +1,84 @@
+#!/bin/bash
+set -euo pipefail
+
+export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+log() {
+  printf '[init] %s\n' "$*"
+}
+
+mkdir -p /run/sshd /run/ledgerd /var/lib/ledgerd /srv/backups /etc/ctf /run/ctf-credentials /etc/ledgerd /var/log/backupctl
+chown ledgerd:ledgerd /run/ledgerd /var/lib/ledgerd
+chmod 0750 /run/ledgerd /var/lib/ledgerd
+chown root:ops /var/log/backupctl
+chmod 0775 /var/log/backupctl
+
+touch /var/log/backupctl/backupctl.log
+chown root:ops /var/log/backupctl/backupctl.log
+chmod 0664 /var/log/backupctl/backupctl.log
+
+if [ ! -f /etc/ctf/instance_token ]; then
+  python3 - <<'PY' > /etc/ctf/instance_token
+import secrets
+print(secrets.token_urlsafe(32))
+PY
+  chown root:root /etc/ctf/instance_token
+  chmod 0400 /etc/ctf/instance_token
+fi
+
+if [ ! -f /run/ctf-credentials/restic.pass ]; then
+  python3 - <<'PY' > /run/ctf-credentials/restic.pass
+import secrets
+print(secrets.token_urlsafe(32))
+PY
+  chown root:root /run/ctf-credentials/restic.pass
+  chmod 0400 /run/ctf-credentials/restic.pass
+fi
+
+if [ ! -d /srv/backups/ledgerd/config ]; then
+  log "initializing encrypted restic repository"
+  mkdir -p /srv/backups/ledgerd /etc/ledgerd /opt/legacy-ledgerd
+
+  RESTIC_REPOSITORY=/srv/backups/ledgerd \
+  RESTIC_PASSWORD_FILE=/run/ctf-credentials/restic.pass \
+  restic init >/dev/null
+
+  app_secret="$(python3 - <<'PY'
+import secrets
+print(secrets.token_urlsafe(24))
+PY
+)"
+
+  cat > /etc/ledgerd/config.toml <<CFG
+# Restored production config. No flag here, because hiding flags in configs is
+# how CTF authors accidentally invent archaeology instead of tasks.
+listen_host = "127.0.0.1"
+listen_port = 31337
+node_name = "ledgerd-prod-07"
+proof_secret = "$app_secret"
+CFG
+  chown root:ledgerd /etc/ledgerd/config.toml
+  chmod 0640 /etc/ledgerd/config.toml
+
+  cat > /opt/legacy-ledgerd/config.yaml <<'YAML'
+listen: 127.0.0.1:31337
+node_name: ledgerd-legacy-do-not-use
+note: this config belonged to the pre-migration service
+YAML
+
+  # Важно: один snapshot, чтобы "latest" содержал и настоящий конфиг, и decoy.
+  RESTIC_REPOSITORY=/srv/backups/ledgerd \
+  RESTIC_PASSWORD_FILE=/run/ctf-credentials/restic.pass \
+  restic backup /etc/ledgerd/config.toml /opt/legacy-ledgerd/config.yaml >/dev/null
+
+  rm -f /etc/ledgerd/config.toml
+  rm -rf /opt/legacy-ledgerd
+
+  chown -R root:root /srv/backups/ledgerd
+  chmod -R go-rwx /srv/backups/ledgerd
+fi
+
+# Clean stale pid from hard-killed containers.
+rm -f /run/ledgerd/ledgerd.pid /run/ledgerd/ledgerd.log
+
+/usr/sbin/sshd -D -e

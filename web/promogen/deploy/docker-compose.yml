@@ -1,0 +1,66 @@
+services:
+  web_promogen_nginx:
+    image: nginx:1.27-alpine
+    depends_on:
+      - web_promogen_app
+      - web_promogen_brandhub
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    mem_limit: 128m
+    cpus: 0.25
+
+  web_promogen_app:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    hostname: promogen
+    command: ["python", "-m", "promogen.app"]
+    environment:
+      PROMOGEN_HOST: 0.0.0.0
+      PROMOGEN_PORT: "8001"
+      RENDERER_URL: http://renderer:8002
+      BRANDHUB_URL: http://brandhub:8003
+      PROMOGEN_JWT_SECRET: 9c1d9d3bb6d843a8b45be2a0b42b9d7e
+    depends_on:
+      - web_promogen_renderer
+      - web_promogen_brandhub
+    restart: unless-stopped
+    mem_limit: 256m
+    cpus: 0.5
+
+  web_promogen_renderer:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    hostname: renderer
+    command: ["python", "-m", "renderer.app"]
+    environment:
+      RENDERER_HOST: 0.0.0.0
+      RENDERER_PORT: "8002"
+      RENDERER_JWT_SECRET: 7e8a2f4e0c6b4d9bb07a0f0a45e6c12d
+      PROMOGEN_URL: http://promogen:8001
+      FETCH_TIMEOUT: "3.0"
+    restart: unless-stopped
+    mem_limit: 256m
+    cpus: 0.5
+
+  web_promogen_brandhub:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    hostname: brandhub
+    command: ["python", "-m", "brandhub.app"]
+    environment:
+      BRANDHUB_HOST: 0.0.0.0
+      BRANDHUB_PORT: "8003"
+      BRANDHUB_JWT_SECRET: 2f4b5d8e3a1c4f6e9b0d7c3a1e5f8b2a
+      PROMOGEN_URL: http://promogen:8001
+      RENDERER_URL: http://renderer:8002
+    volumes:
+      - ./flag.txt:/flag.txt:ro
+    restart: unless-stopped
+    mem_limit: 256m
+    cpus: 0.5

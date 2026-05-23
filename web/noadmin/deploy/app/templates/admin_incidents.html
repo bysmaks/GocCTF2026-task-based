@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% set title = "Fault Queue" %}
+{% block content %}
+<section class="panel">
+  <h1>Fault Queue</h1>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Heat</th>
+        <th>Stronghold</th>
+        <th>Damage</th>
+        <th>State</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for incident in incidents %}
+      <tr>
+        <td>{{ incident.id }}</td>
+        <td>{{ incident.severity }}</td>
+        <td>{{ incident.branch }}</td>
+        <td>{{ incident.summary }}</td>
+        <td>{{ incident.state }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

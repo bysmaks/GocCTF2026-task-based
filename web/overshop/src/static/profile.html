@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>overshop · profile</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container row between">
+        <a class="brand" href="/">overshop</a>
+        <nav class="row gap-sm">
+          <a href="/shop">Products</a>
+          <a href="/cart">Cart & Payment</a>
+          <a href="/profile">Profile</a>
+          <a href="/auth">Login</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container narrow">
+      <section class="card">
+        <h1>Profile</h1>
+        <p class="muted">Current session and balance.</p>
+        <div class="notice"><strong>User:</strong> <span id="profile-user">-</span></div>
+        <div class="notice"><strong>Balance:</strong> <span id="profile-balance">-</span></div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

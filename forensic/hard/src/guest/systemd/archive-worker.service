@@ -1,0 +1,11 @@
+[Unit]
+Description=Ghostwatch archive worker
+After=ghostwatch.service
+Requires=ghostwatch.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/archive-worker
+
+[Install]
+WantedBy=multi-user.target

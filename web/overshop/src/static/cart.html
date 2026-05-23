@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>overshop · cart</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container row between">
+        <a class="brand" href="/">overshop</a>
+        <nav class="row gap-sm">
+          <a href="/shop">Products</a>
+          <a href="/cart">Cart & Payment</a>
+          <a href="/profile">Profile</a>
+          <a href="/auth">Login</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container narrow">
+      <section class="card">
+        <h1>Cart & Payment</h1>
+        <p class="muted">Review items and checkout.</p>
+        <div id="cart" class="cart">Cart is empty</div>
+        <div class="row gap-sm">
+          <button class="btn btn-ghost" id="cart-clear" type="button">Clear</button>
+          <button class="btn" id="cart-checkout" type="button">Checkout</button>
+        </div>
+        <div class="notice" id="buy-result">No purchases yet</div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

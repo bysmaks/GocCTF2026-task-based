@@ -1,0 +1,107 @@
+#!/usr/bin/env python3
+import json
+import os
+import pwd
+import socket
+import stat
+import subprocess
+import sys
+import urllib.request
+from pathlib import Path
+
+INSTANCE_ID = os.environ.get("INSTANCE_ID", "local-dev")
+FLAGD_URL = os.environ.get("FLAGD_URL", "http://flagd:8080/flag")
+TOKEN_FILE = Path("/etc/ctf/instance_token")
+CONFIG = Path("/etc/ledgerd/config.toml")
+
+
+def fail(msg: str) -> int:
+    print(f"[-] {msg}")
+    return 1
+
+
+def run(cmd: list[str]) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(cmd, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+
+
+def mode(path: Path) -> int:
+    return stat.S_IMODE(path.stat().st_mode)
+
+
+def owner_name(path: Path) -> str:
+    return pwd.getpwuid(path.stat().st_uid).pw_name
+
+
+def tcp_request(cmd: str) -> str:
+    with socket.create_connection(("127.0.0.1", 31337), timeout=2) as s:
+        s.sendall((cmd + "\n").encode())
+        return s.recv(4096).decode(errors="replace").strip()
+
+
+def main() -> int:
+    if os.geteuid() != 0:
+        return fail("run through sudo, not because sudo is magic, but because the token is root-only")
+
+    if not CONFIG.exists():
+        return fail("/etc/ledgerd/config.toml is missing")
+
+    config_mode = mode(CONFIG)
+    if config_mode & 0o007:
+        return fail("config is readable by everyone; restore permissions properly")
+    if config_mode & 0o022:
+        return fail("config is writable by non-root; no chmod confetti")
+
+    for p in [Path("/etc/ledgerd"), Path("/var/lib/ledgerd"), Path("/run/ledgerd")]:
+        if not p.exists():
+            return fail(f"missing path: {p}")
+        if mode(p) == 0o777 or (mode(p) & 0o002):
+            return fail(f"{p} is world-writable; chmod 777 is not a personality")
+
+    # Force restart to kill one-shot manual fixes.
+    restarted = run(["/usr/local/sbin/servicectl", "ledgerd", "restart"])
+    if restarted.returncode != 0:
+        print(restarted.stdout)
+        return fail("ledgerd does not survive restart")
+
+    try:
+        ping = tcp_request("PING")
+        status = tcp_request("STATUS")
+        proof = tcp_request("PROOF")
+    except Exception as e:
+        return fail(f"ledgerd is not reachable: {e}")
+
+    if ping != "OK":
+        return fail(f"bad ping response: {ping!r}")
+    if "status=restored" not in status:
+        return fail(f"bad status response: {status!r}")
+    if not proof.startswith("ledgerd-restored-and-healthy:"):
+        return fail("bad proof response")
+
+    token = TOKEN_FILE.read_text(encoding="utf-8").strip()
+    payload = {
+        "instance_id": INSTANCE_ID,
+        "token": token,
+        "local_status": "ledgerd-restored-and-healthy",
+        "proof": proof,
+    }
+    req = urllib.request.Request(
+        FLAGD_URL,
+        data=json.dumps(payload).encode(),
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=3) as r:
+            resp = json.loads(r.read().decode())
+    except Exception as e:
+        return fail(f"flagd request failed: {e}")
+
+    if "flag" not in resp:
+        return fail(f"flagd refused proof: {resp}")
+
+    print("[+] ledgerd restored and healthy")
+    print(resp["flag"])
+    return 0
+
+if __name__ == "__main__":
+    raise SystemExit(main())

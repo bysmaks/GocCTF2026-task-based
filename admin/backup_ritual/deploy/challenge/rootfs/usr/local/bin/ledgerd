@@ -1,0 +1,112 @@
+#!/usr/bin/env python3
+import hashlib
+import hmac
+import os
+import signal
+import socket
+import sys
+import threading
+from pathlib import Path
+
+CONFIG = Path("/etc/ledgerd/config.toml")
+PIDFILE = Path("/run/ledgerd/ledgerd.pid")
+LOGFILE = Path("/run/ledgerd/ledgerd.log")
+
+
+def parse_toml_minimal(path: Path) -> dict[str, str | int]:
+    cfg: dict[str, str | int] = {}
+    for raw in path.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        if "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        key = key.strip()
+        value = value.strip()
+        if value.startswith('"') and value.endswith('"'):
+            cfg[key] = value[1:-1]
+        else:
+            try:
+                cfg[key] = int(value)
+            except ValueError:
+                cfg[key] = value
+    return cfg
+
+
+def log(msg: str) -> None:
+    LOGFILE.parent.mkdir(parents=True, exist_ok=True)
+    with LOGFILE.open("a", encoding="utf-8") as f:
+        f.write(msg + "\n")
+
+
+def client_thread(conn: socket.socket, addr, node_name: str, proof_secret: str) -> None:
+    try:
+        data = conn.recv(4096).decode(errors="replace").strip()
+        if data == "PING":
+            conn.sendall(b"OK\n")
+        elif data == "STATUS":
+            conn.sendall(f"node={node_name};status=restored\n".encode())
+        elif data == "PROOF":
+            digest = hmac.new(proof_secret.encode(), b"ledgerd-restored", hashlib.sha256).hexdigest()
+            conn.sendall(f"ledgerd-restored-and-healthy:{digest}\n".encode())
+        else:
+            conn.sendall(b"ERR unknown command\n")
+    finally:
+        conn.close()
+
+
+def main() -> int:
+    if not CONFIG.exists():
+        log("config missing: /etc/ledgerd/config.toml")
+        return 2
+
+    try:
+        cfg = parse_toml_minimal(CONFIG)
+        host = str(cfg["listen_host"])
+        port = int(cfg["listen_port"])
+        node_name = str(cfg["node_name"])
+        proof_secret = str(cfg["proof_secret"])
+    except Exception as e:
+        log(f"bad config: {e}")
+        return 2
+
+    PIDFILE.parent.mkdir(parents=True, exist_ok=True)
+    PIDFILE.write_text(str(os.getpid()), encoding="utf-8")
+
+    stop = False
+
+    def handle_signal(signum, frame):
+        nonlocal stop
+        stop = True
+
+    signal.signal(signal.SIGTERM, handle_signal)
+    signal.signal(signal.SIGINT, handle_signal)
+
+    sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    sock.bind((host, port))
+    sock.listen(16)
+    sock.settimeout(0.5)
+    log(f"ledgerd listening on {host}:{port} as {node_name}")
+
+    try:
+        while not stop:
+            try:
+                conn, addr = sock.accept()
+            except socket.timeout:
+                continue
+            threading.Thread(target=client_thread, args=(conn, addr, node_name, proof_secret), daemon=True).start()
+    finally:
+        try:
+            sock.close()
+        except Exception:
+            pass
+        try:
+            PIDFILE.unlink()
+        except FileNotFoundError:
+            pass
+    return 0
+
+if __name__ == "__main__":
+    raise SystemExit(main())

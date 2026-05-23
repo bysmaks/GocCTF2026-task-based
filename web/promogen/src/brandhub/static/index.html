@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BrandHub</title>
+    <link rel="stylesheet" href="/brandhub/static/brandhub.css">
+  </head>
+  <body>
+    <div class="wrap">
+      <nav class="nav">
+        <a href="/brandhub/">BrandHub</a>
+        <a href="/promogen/">ПромоГен</a>
+      </nav>
+      <section class="hero">
+        <div class="hero-main card">
+          <span class="eyebrow">Портал брендов</span>
+          <h1>BrandHub</h1>
+          <p class="sub">Публичный каталог брендов, кампаний и опубликованных ассетов. Здесь можно быстро посмотреть активные материалы и перейти в ПромоГен для сборки баннера.</p>
+          <div class="hero-actions">
+            <a class="button button-dark" href="/promogen/">Открыть ПромоГен</a>
+            <a class="button button-light" href="#brands-panel">Смотреть кампании</a>
+          </div>
+        </div>
+        <div class="hero-side">
+          <div class="card metric-card">
+            <div class="metric-label">В каталоге</div>
+            <div class="metric-value" id="brands-count">0</div>
+            <div class="sub">брендов</div>
+          </div>
+          <div class="card metric-card">
+            <div class="metric-label">Публикации</div>
+            <div class="metric-value" id="campaigns-count">0</div>
+            <div class="sub">кампаний и витринных креативов</div>
+          </div>
+        </div>
+      </section>
+      <section class="notice card">
+        <strong>Что видно в портале.</strong>
+        <span> Только опубликованные hero и logo ассеты, базовые статусы кампаний и общая витринная информация. Внутренние review-версии сюда не попадают.</span>
+      </section>
+      <section class="grid">
+        <div class="card" id="brands-panel">
+          <div class="section-head">
+            <div>
+              <h2>Бренды</h2>
+              <p class="sub">Выберите бренд, чтобы увидеть кампании и опубликованные материалы.</p>
+            </div>
+          </div>
+          <div id="brands" class="state">Загрузка...</div>
+        </div>
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <h2 id="details-title">Кампании бренда</h2>
+              <p id="details-subtitle" class="sub">Выберите бренд слева.</p>
+            </div>
+            <a class="button button-light" href="/promogen/">Собрать баннер</a>
+          </div>
+          <div id="details" class="state">Детали появятся здесь.</div>
+        </div>
+      </section>
+    </div>
+    <script src="/brandhub/static/brandhub.js"></script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+services:
+  mathematika_tcp:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    restart: unless-stopped
+    ports:
+      - "43402:31337"
+    mem_limit: 512m
+    cpus: 0.5

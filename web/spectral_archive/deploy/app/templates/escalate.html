@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Escalate - Mirrorhouse Registry{% endblock %}
+
+{% block content %}
+<section class="form-panel">
+    <h1>Escalate artifact</h1>
+    <p>Submit a public URL. The keeper browser will inspect it after login.</p>
+    <form method="POST">
+        <label for="url">Public URL</label>
+        <input id="url" name="url" type="url" placeholder="http://..." required>
+
+        <button class="btn btn-primary" type="submit">Queue escalation</button>
+    </form>
+
+    {% if result %}
+    <div class="inline-status ok">{{ result }}</div>
+    {% endif %}
+    {% if error %}
+    <div class="inline-status bad">{{ error }}</div>
+    {% endif %}
+</section>
+{% endblock %}

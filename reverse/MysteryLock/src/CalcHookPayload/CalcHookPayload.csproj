@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <AssemblyName>PMysteryLock</AssemblyName>
+    <RootNamespace>PMysteryLock</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <PublishAot>true</PublishAot>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <NativeLib>Shared</NativeLib>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <StripSymbols>true</StripSymbols>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <NoWarn>$(NoWarn);IL2104;IL3053;IL3000</NoWarn>
+    <PreparedAssemblyDir Condition="'$(PreparedAssemblyDir)' == ''">$(MSBuildThisFileDirectory)..\dist\artifacts\il\prepared\$(Configuration)</PreparedAssemblyDir>
+    <PayloadNativeLibraryPath>$(MSBuildThisFileDirectory)..\CalcHookPayload.Native\lib\$(Configuration)\CalcHookPayloadNative.x64.lib</PayloadNativeLibraryPath>
+    <MinHookLibraryPath>$(MSBuildThisFileDirectory)..\CalcHookPayload.Native\minhook\lib\$(Configuration)\libMinHook.x64.lib</MinHookLibraryPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="SetupExport.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="PMysteryLock.Managed">
+      <HintPath>$(PreparedAssemblyDir)\PMysteryLock.Managed.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <TrimmerRootAssembly Include="PMysteryLock.Managed" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <DirectPInvoke Include="MinHook" />
+    <LinkerArg Include="/PDBALTPATH:PMysteryLock.pdb" />
+    <LinkerArg Include="/EXPORT:_icall_0" />
+    <LinkerArg Include="/EXPORT:_icall_2" />
+    <LinkerArg Include="/EXPORT:_icall_1" />
+    <LinkerArg Include="/LTCG" />
+    <LinkerArg Include="/WHOLEARCHIVE:$(PayloadNativeLibraryPath)" />
+    <NativeLibrary Include="$(MinHookLibraryPath)" />
+    <NativeLibrary Include="$(PayloadNativeLibraryPath)" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Keeper Console - Mirrorhouse Registry{% endblock %}
+
+{% block content %}
+<section class="section-head">
+    <div>
+        <p class="eyebrow">KEEPER CONSOLE</p>
+        <h1>Generate proof panels</h1>
+    </div>
+</section>
+
+<section class="console-grid">
+    <article class="info-panel">
+        <h2>Renderer notes</h2>
+        <p>Proof panels are composed with <code>convert</code> and keeper captions.</p>
+        <p>Attested maintenance assets live under <code>/opt/attested</code>.</p>
+    </article>
+
+    <article class="form-panel wide">
+        <h2>Build proof</h2>
+        <form method="POST" action="{{ url_for('keeper_make_proof') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+            <label for="specimen_id">Specimen</label>
+            <select id="specimen_id" name="specimen_id" required>
+                <option value="" disabled selected>Select specimen...</option>
+                {% for specimen in specimens %}
+                <option value="{{ specimen['specimen_id'] }}">{{ specimen['display_name'] }} ({{ specimen['handle'] }})</option>
+                {% endfor %}
+            </select>
+
+            <label for="caption">Caption</label>
+            <input id="caption" name="caption" type="text" placeholder="Recovered panel / sector 7" required>
+            <p class="hint">Caption is rendered into the bottom proof band.</p>
+
+            <button class="btn btn-primary" type="submit">Generate proof</button>
+        </form>
+    </article>
+</section>
+
+<section class="table-panel">
+    <h2>Recent specimens</h2>
+    {% if specimens %}
+    <table>
+        <thead>
+            <tr>
+                <th>Preview</th>
+                <th>Name</th>
+                <th>Owner</th>
+                <th>Public ID</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for specimen in specimens %}
+            <tr>
+                <td class="thumb-cell">
+                    <img src="{{ url_for('artifact', public_id=specimen['public_id']) }}" alt="{{ specimen['display_name'] }}">
+                </td>
+                <td>{{ specimen['display_name'] }}</td>
+                <td>{{ specimen['handle'] }}</td>
+                <td><code>{{ specimen['public_id'] }}</code></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No specimens uploaded yet.</p>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,11 @@
+services:
+  orchid86-checker:
+    build: .
+    container_name: orchid86-checker
+    restart: unless-stopped
+    ports:
+      - "40127:31337"
+    environment:
+      ORCHID86_FLAG: "GOCTF{wh4t_w3r3_th3_b0t4n1c5_d01ng}"
+    cpus: "0.5"
+    memory: 512m

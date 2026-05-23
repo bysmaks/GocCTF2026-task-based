@@ -1,0 +1,14 @@
+services:
+  vm:
+    build: .
+    container_name: vm_container
+    ports:
+      - "6701:5000"
+    privileged: true
+    restart: always
+    mem_limit: 256m
+    environment:
+      - JAIL_TIME=300
+      - JAIL_CPU=500
+      - JAIL_MEM=256M
+      - JAIL_PIDS=512

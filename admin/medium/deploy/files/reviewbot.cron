@@ -1,0 +1,4 @@
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+* * * * * admin /usr/local/bin/admin-review.sh >> /var/log/reviewbot/reviewbot.log 2>&1

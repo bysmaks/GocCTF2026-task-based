@@ -1,0 +1,10 @@
+{
+  "name": "tab-tab-revolution-app",
+  "version": "1.0.0",
+  "private": true,
+  "main": "server.js",
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "express": "^4.21.2"
+  }
+}

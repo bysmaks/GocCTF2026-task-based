@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Mirrorhouse Registry{% endblock %}
+
+{% block content %}
+<section class="hero-card">
+    <p class="eyebrow">MIRRORHOUSE / PUBLIC INTAKE</p>
+    <h1>Submit scan fragments, share public artifact URLs, request keeper review.</h1>
+    <p class="hero-copy">
+        Mirrorhouse Registry collects damaged mirror scans from field operators.
+        Every accepted fragment is published on a stable artifact URL and can be
+        escalated to the keeper browser for manual triage.
+    </p>
+    <div class="hero-actions">
+        {% if operator %}
+        <a class="btn btn-primary" href="{{ url_for('vault') }}">Open my vault</a>
+        <a class="btn btn-secondary" href="{{ url_for('submit') }}">Submit fragment</a>
+        {% else %}
+        <a class="btn btn-primary" href="{{ url_for('join') }}">Create registry account</a>
+        <a class="btn btn-secondary" href="{{ url_for('escalate') }}">Queue keeper review</a>
+        {% endif %}
+    </div>
+</section>
+
+<section class="panel-grid">
+    <article class="info-panel">
+        <h2>Accepted media</h2>
+        <p>PNG, JPEG, GIF and WEBP fragments are allowed. Public artifact links stay stable after intake.</p>
+    </article>
+    <article class="info-panel">
+        <h2>Escalation browser</h2>
+        <p>The keeper signs in first and then opens the escalated URL in a fresh browser session.</p>
+    </article>
+    <article class="info-panel">
+        <h2>Proof renderer</h2>
+        <p>The keeper console builds proof panels with ImageMagick and a sealed maintenance runner.</p>
+    </article>
+</section>
+{% endblock %}

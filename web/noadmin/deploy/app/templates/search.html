@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% set title = "Search" %}
+{% block content %}
+<section class="panel">
+  <h1>Treasure Search</h1>
+  <form class="search-form" method="GET" action="/search">
+    <input type="text" name="q" value="{{ query }}" placeholder="PF-10428, customer, stop or badge">
+    <button type="submit">Hunt</button>
+  </form>
+  <p class="muted">Try PF-10428, MSK-HUB, orel, or sunny-yellow.</p>
+</section>
+
+<section class="panel">
+  {% if query %}
+  <h2>Results for "{{ query }}"</h2>
+  {% if results %}
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Customer</th>
+        <th>Route</th>
+        <th>Status</th>
+        <th>Badge</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for shipment in results %}
+      <tr>
+        <td><a href="/shipments/{{ shipment.id }}">{{ shipment.id }}</a></td>
+        <td>{{ shipment.customer }}</td>
+        <td>{{ shipment.route }}</td>
+        <td><span class="pill">{{ shipment.status }}</span></td>
+        <td>{{ shipment.scanner }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>No public matches were found.</p>
+  {% endif %}
+  {% else %}
+  <h2>No query provided</h2>
+  <p>Use the search field above to find visible parcel cards.</p>
+  {% endif %}
+</section>
+{% endblock %}

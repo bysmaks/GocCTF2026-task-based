@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% set title = shipment.id %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>Parcel {{ shipment.id }}</h1>
+    <p class="muted">{{ shipment.customer }} | {{ shipment.route }}</p>
+  </div>
+</section>
+
+<section class="cards three">
+  <article class="card">
+    <h2>Status</h2>
+    <div class="metric small-metric">{{ shipment.status }}</div>
+  </article>
+  <article class="card">
+    <h2>ETA</h2>
+    <div class="metric small-metric">{{ shipment.eta }}</div>
+  </article>
+  <article class="card">
+    <h2>Lane</h2>
+    <div class="metric small-metric">{{ shipment.service_level }}</div>
+  </article>
+</section>
+
+<section class="two-col">
+  <article class="panel">
+    <h2>Details</h2>
+    <table>
+      <tbody>
+        <tr><th>Sender</th><td>{{ shipment.sender }}</td></tr>
+        <tr><th>Recipient</th><td>{{ shipment.recipient }}</td></tr>
+        <tr><th>Weight</th><td>{{ shipment.weight }}</td></tr>
+        <tr><th>Badge</th><td>{{ shipment.scanner }}</td></tr>
+        <tr><th>Stop</th><td><a href="/branches/{{ branch.code }}">{{ branch.name }}</a></td></tr>
+      </tbody>
+    </table>
+  </article>
+  <article class="panel">
+    <h2>Recent Doodles</h2>
+    <ul class="list">
+      {% for event in shipment.events %}
+      <li>{{ event }}</li>
+      {% endfor %}
+    </ul>
+  </article>
+</section>
+{% endblock %}
