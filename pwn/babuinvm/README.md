@@ -38,11 +38,15 @@ heap off-by-one in bytecode, but all chunks are 0x100-sized, so initially u can 
 
 put leaks inside the vm and do kinda House Of Einherjar to gain note overlap
 
-but this program doesnt use libio and doesnt use exit() (not \_exit()) and main() does not return, so u cant FSOP
+but, unlike prequel chall, this program doesnt use libio and doesnt use exit() (not \_exit()) and main() does not return, so u cant FSOP
 
 poison tcache and arballoc into tcache\_perthread\_struct (for the sake of xor economy), build full perthread metadata control step by step
 
-then use so-called Merger technique, which is like near-arbitrary read-on-alloc primitive, to leak stack and then arballoc ROP
+next problem is that calloc() will zero-out every leak inside libc
+use so-called Merger technique, which is like near-arbitrary leak-on-alloc primitive
+when arballoc, tcache copies mangled leak from libc to the heap just before calloc() zeroes-out
+then u can free dummy chunk inside bytecode chunk and grab double-mangled fd
+then decode stack leak and then arballoc ROP on run() retaddr
 
 [sploit](solve/password_babuin.zip)
 
